@@ -34,9 +34,12 @@ node tools/release.mjs             # 驗證後建立 tag（工作區需乾淨）
 git push origin release            # 先快轉 release
 git push origin main               # 再快轉 main（release → main）
 git push origin v<版本>            # 最後推 tag
+gh release create v<版本> --title v<版本> --generate-notes   # 建立 GitHub Release
 ```
 
-改動請走開發分支並對 `dev` 開 PR（見 [BRANCHING.md](../BRANCHING.md)），不要在 `main`、`release` 上提交。CI 在推送 `v*` tag 時會跑 `release.mjs --check`，tag 與 `package.json` 版本不一致就失敗。
+推送 tag 只會建立 tag，不會自動產生 GitHub Release；最後一步要明確建立。
+
+改動請走開發分支並對 `dev` 開 PR（見 [BRANCHING.md](../BRANCHING.md)）；PR 由維護者合併，AI 助手只開 PR，不自行合併。不要在 `main`、`release` 上提交。CI 在推送 `v*` tag 時會跑 `release.mjs --check`，tag 與 `package.json` 版本不一致就失敗。
 
 ## 維護提示
 

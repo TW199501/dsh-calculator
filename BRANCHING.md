@@ -34,6 +34,8 @@ git fetch origin
 git switch -c feat/keypad origin/dev
 ```
 
+推分支後對 `dev` 開 PR；**PR 由維護者合併**，AI 助手只開 PR，不自行合併（使用者明示例外時除外）。
+
 發佈（`dev` 測試通過後）：
 
 ```
@@ -61,7 +63,10 @@ git push origin main
 node tools/release.mjs --dry-run   # 確認會打哪個 tag
 node tools/release.mjs             # 建立 v<package.json version>
 git push origin v<版本>
+gh release create v<版本> --title v<版本> --generate-notes   # 建立 GitHub Release
 ```
+
+推送 tag 只會建立 tag，不會自動產生 GitHub Release；最後一步要明確建立。
 
 緊急修正（hotfix，`dev` 有未測完的內容時）：
 
@@ -93,5 +98,6 @@ git switch main && git merge --ff-only origin/main && git merge --ff-only origin
 * 不在 check runs 未全部通過、或沒有 CI 且使用者未明確同意例外時快轉 `release`。
 * 不把 `main` 當穩定版或發佈來源；發佈一律用 `release`（外掛使用者可安裝 `main` 或 `v<版本>` tag，但正式對外版本以 tag 為準）。
 * 不直接在 `dev` 上開發。
+* AI 助手只建立 PR 讓維護者合併，不自行合併 PR、不快轉 `main`／`release`；使用者明示例外時才照其指示。
 * `--ff-only` 失敗或合併有衝突時，停下來回報，不要自行處理。
 * 本 repo 的目錄可能同時以 link 方式安裝在開發機的 profile；切換分支會改到使用中的外掛，測試完再合併，必要時重新載入頁面。

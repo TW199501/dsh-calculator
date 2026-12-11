@@ -77,6 +77,8 @@ if (checkMode) {
     console.log('  git push origin release')
     console.log('  git push origin main')
     console.log(`  git push origin ${expectedTag}`)
+    console.log('release: then create the GitHub Release with')
+    console.log(`  gh release create ${expectedTag} --title ${expectedTag} --generate-notes`)
   }
 }
 
