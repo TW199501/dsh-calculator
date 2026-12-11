@@ -13,40 +13,51 @@
 
 ## 安裝
 
-### 方式 A：從 GitHub 安裝（推薦）
+### 方式 A：桌面版圖形介面（推薦，不需要命令列）
 
-- **圖形介面**：外掛頁（側邊欄 Plugins）→ **新增外掛** → 在「包名或地址」貼上
-  `https://github.com/TW199501/dsh-calculator`
-- **命令列**：
+DeepSeek Harness 桌面版內建外掛管理，整個流程都在 App 裡完成：
 
-  ```sh
-  dsh plugin --profile desktop add github:TW199501/dsh-calculator#v1.0.0
-  ```
+1. 開啟桌面版，點左側欄的 **外掛**。
+2. 按右上角的 **新增外掛**，選擇 **安裝第三方外掛**（支援 npm 包、Git 倉庫和本地目錄）。
+3. 在「包名或地址」欄位填入來源：
+   - **GitHub（推薦）**：貼上 `https://github.com/TW199501/dsh-calculator`；要固定版本可加 tag，例如 `https://github.com/TW199501/dsh-calculator#v1.0.1`。
+   - **本機目錄**：貼上你 clone 下來的目錄絕對路徑，例如 `/Users/you/dsh-calculator`（link 安裝，改檔即生效）。
+4. 按 **安裝**，等待「外掛安裝中…」變成「已安裝」。
+5. 安裝完成後外掛通常會自動啟用；若清單顯示未啟用，切換到 **啟用**。
+6. 回到左側欄，計算機圖示應已出現；看不到時按外掛頁的 **重新整理**，或重新載入頁面（⌘R）。
 
-  帶 tag 會固定在那個版本；省略 `#<tag>` 則跟 `main` 的最新內容（`main` 只從 `release` 快轉，兩者內容一致）。
+> 桌面版不需要開啟終端機。下面兩種方式只適用於有安裝 DSH CLI（`dsh` 指令）的環境。
 
-  想完全固定也可以釘 commit：
+### 方式 B：命令列（GitHub 或本機目錄）
 
-  ```sh
-  dsh plugin --profile desktop add github:TW199501/dsh-calculator#<40 字元 commit>
-  ```
+GitHub：
 
-安裝後 `dsh.profile.bundles` 會自動列出此外掛，重新載入頁面後左側欄出現計算機圖示。本套件沒有 `prepare`／`build` 腳本，所以**不需要**在 `pnpm-workspace.yaml` 允許任何建置腳本。
+```sh
+dsh plugin --profile desktop add github:TW199501/dsh-calculator#v1.0.1
+```
 
-### 方式 B：本機目錄
+帶 tag 會固定在那個版本；省略 `#<tag>` 則跟 `main` 的最新內容（`main` 只從 `release` 快轉，兩者內容一致）。想完全固定也可以釘 commit：
+
+```sh
+dsh plugin --profile desktop add github:TW199501/dsh-calculator#<40 字元 commit>
+```
+
+本機目錄：
 
 ```sh
 dsh plugin --profile desktop add /absolute/path/to/dsh-calculator
 ```
 
-或在介面的 **新增外掛** 填入該目錄的絕對路徑。目錄形式是 link 安裝，改檔即生效。
+目錄形式是 link 安裝，改檔即生效。
 
 ### 方式 C：打包成 tarball
 
 ```sh
-pnpm pack            # 產生 dsh-calculator-1.0.0.tgz（內容由 package.json 的 files 決定）
-dsh plugin --profile desktop add ./dsh-calculator-1.0.0.tgz
+pnpm pack            # 產生 dsh-calculator-1.0.1.tgz（內容由 package.json 的 files 決定）
+dsh plugin --profile desktop add ./dsh-calculator-1.0.1.tgz
 ```
+
+本套件沒有 `prepare`／`build` 腳本，所以不需要在 `pnpm-workspace.yaml` 允許任何建置腳本。
 
 ## 使用
 
