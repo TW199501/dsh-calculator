@@ -1,15 +1,16 @@
 /**
- * Headless checks for the calculator bundle. The browser artifact is a single
+ * Client contract and behaviour checks: the browser artifact is a single
  * script, so the parser and keypad blocks are extracted by their markers and
  * the module is loaded into a VM the same way the browser module table does.
  *
- * Run: node tests/calculator.test.mjs
+ * Run from anywhere: `node tools/check-client.mjs`.
  */
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 
 const source = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+const manifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const same = (actual, expected, message) => assert.equal(JSON.stringify(actual), JSON.stringify(expected), message)
 
 /* 1. Evaluator. */
@@ -115,7 +116,7 @@ assert.ok(source.includes("role: 'status'"), 'feedback keeps one stable live rol
 let loaded = null
 const sandbox = { window: { __ModuleLoader__: { load: (module) => { loaded = module } } } }
 vm.runInNewContext(source, sandbox)
-assert.equal(loaded.id, '@local/dsh-calculator')
+assert.equal(loaded.id, manifest.name, 'module id equals the package name')
 const fakeReact = { createElement: (...args) => args }
 const plugin = loaded.factory((specifier) => {
   assert.equal(specifier, 'react', 'artifact requires only React from the module table')
