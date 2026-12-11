@@ -1,0 +1,3 @@
+- insert:
+    - id: calculator
+      name: '@local/dsh-calculator'

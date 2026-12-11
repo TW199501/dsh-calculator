@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Calculator",
+    "description": "Adds a Calculator entry to the left sidebar. The entry opens a standalone main-area page with an on-screen keypad and a text field; it evaluates + − × ÷, remainder %, power ^ and parenthesised expressions as you type. Enter, = or Record keeps a result in a history that lasts until DSH restarts; Copy result puts the displayed value on the clipboard, and Clear history empties the list. History is not saved with sessions."
+  }
+}
