@@ -137,6 +137,7 @@ CI 在 `main`／`dev` 的 push、pull request 與 `v*` tag 時執行以上檢查
 - `dev`：整合分支，只接受開發分支的 PR 合併。
 - `release`：唯一的穩定版，只從測過的 `dev` 快轉。
 - 開發分支：`feat/*`、`fix/*`、`docs/*`、`chore/*`、`test/*`，從 `dev` 開出。
+- 開發分支推上去後對 `dev` 開 PR；**PR 由維護者合併**，AI 助手只開 PR，不自行合併。
 
 發佈：
 
@@ -146,7 +147,10 @@ node tools/release.mjs             # 驗證後建立 v<package.json 版本>
 git push origin release            # 先 release
 git push origin main               # 再 main（快轉）
 git push origin v<版本>            # 最後 tag
+gh release create v<版本> --title v<版本> --generate-notes   # 建立 GitHub Release
 ```
+
+推送 tag 不會自動產生 GitHub Release，最後一步要明確建立。
 
 ## 授權
 
