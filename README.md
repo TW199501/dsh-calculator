@@ -23,7 +23,7 @@ DeepSeek Harness 桌面版內建外掛管理，整個流程都在 App 裡完成�
 1. 開啟桌面版，點左側欄的 **外掛**。
 2. 按右上角的 **新增外掛**，選擇 **安裝第三方外掛**（支援 npm 包、Git 倉庫和本地目錄）。
 3. 在「包名或地址」欄位填入來源：
-   - **GitHub（推薦）**：貼上 `https://github.com/TW199501/dsh-calculator`；要固定版本可加 tag，例如 `https://github.com/TW199501/dsh-calculator#v1.1.0`。
+   - **GitHub（推薦）**：貼上 `https://github.com/TW199501/dsh-calculator`；要固定版本可加 tag，例如 `https://github.com/TW199501/dsh-calculator#v1.0.2`。
    - **本機目錄**：貼上你 clone 下來的目錄絕對路徑，例如 `/Users/you/dsh-calculator`（link 安裝，改檔即生效）。
 4. 按 **安裝**，等待「外掛安裝中…」變成「已安裝」。
 5. 安裝完成後外掛通常會自動啟用；若清單顯示未啟用，切換到 **啟用**。
@@ -36,7 +36,7 @@ DeepSeek Harness 桌面版內建外掛管理，整個流程都在 App 裡完成�
 GitHub：
 
 ```sh
-dsh plugin --profile desktop add github:TW199501/dsh-calculator#v1.1.0
+dsh plugin --profile desktop add github:TW199501/dsh-calculator#v1.0.2
 ```
 
 帶 tag 會固定在那個版本；省略 `#<tag>` 則跟 `main` 的最新內容（`main` 只從 `release` 快轉，兩者內容一致）。想完全固定也可以釘 commit：
@@ -56,8 +56,8 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-calculator
 ### 方式 C：打包成 tarball
 
 ```sh
-pnpm pack            # 產生 dsh-calculator-1.1.0.tgz（內容由 package.json 的 files 決定）
-dsh plugin --profile desktop add ./dsh-calculator-1.1.0.tgz
+pnpm pack            # 產生 dsh-calculator-1.0.2.tgz（內容由 package.json 的 files 決定）
+dsh plugin --profile desktop add ./dsh-calculator-1.0.2.tgz
 ```
 
 本套件沒有 `prepare`／`build` 腳本，所以不需要在 `pnpm-workspace.yaml` 允許任何建置腳本。
