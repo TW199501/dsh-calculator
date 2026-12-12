@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Calculator",
-    "description": "Adds a Calculator entry to the left sidebar. The entry opens a standalone main-area page with an on-screen keypad and a text field; it evaluates + − × ÷, remainder %, power ^ and parenthesised expressions as you type. Enter, = or Record keeps a result in a history that lasts until DSH restarts; Copy result puts the displayed value on the clipboard, and Clear history empties the list. History is not saved with sessions."
+    "description": "Adds a Calculator entry to the left sidebar. The entry opens a standalone main-area page with an expression field and keypad on the left, and a calculation-process panel on the right. It supports + − × ÷, percentage %, remainder mod, power ^ and parentheses; each recorded entry shows the expression, the expanded percentage step and the result, and can be reused or copied. Display settings choose decimal places (integer to four decimals, or unlimited) and rounding. History and settings last until DSH restarts."
   }
 }
