@@ -686,13 +686,12 @@ html[data-platform='darwin'] .dsh-calc-head{padding-top:calc(28px + var(--dsh-fr
         width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none',
         'aria-hidden': true, focusable: 'false',
       },
-        h('circle', { cx: 8, cy: 8, r: 4.1, stroke: 'currentColor', strokeWidth: 1.5 }),
-        Array.from({ length: 8 }, (_, index) => h('rect', {
-          key: index,
-          x: 7.2, y: 0.6, width: 1.6, height: 2.6, rx: 0.4,
+        h('path', {
+          d: 'M6.97 1.48 L9.03 1.48 L9.27 3.27 L10.45 3.76 L11.88 2.66 L13.34 4.12 L12.24 5.55 L12.73 6.73 L14.52 6.97 L14.52 9.03 L12.73 9.27 L12.24 10.45 L13.34 11.88 L11.88 13.34 L10.45 12.24 L9.27 12.73 L9.03 14.52 L6.97 14.52 L6.73 12.73 L5.55 12.24 L4.12 13.34 L2.66 11.88 L3.76 10.45 L3.27 9.27 L1.48 9.03 L1.48 6.97 L3.27 6.73 L3.76 5.55 L2.66 4.12 L4.12 2.66 L5.55 3.76 L6.73 3.27 Z M6 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0 Z',
           fill: 'currentColor',
-          transform: `rotate(${index * 45} 8 8)`,
-        })),
+          fillRule: 'evenodd',
+          clipRule: 'evenodd',
+        }),
       );
     }
 
