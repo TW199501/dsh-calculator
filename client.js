@@ -686,11 +686,13 @@ html[data-platform='darwin'] .dsh-calc-head{padding-top:calc(28px + var(--dsh-fr
         width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none',
         'aria-hidden': true, focusable: 'false',
       },
-        h('circle', { cx: 8, cy: 8, r: 2.1, stroke: 'currentColor', strokeWidth: 1.4 }),
-        h('path', {
-          d: 'M8 1.7v1.9M8 12.4v1.9M1.7 8h1.9M12.4 8h1.9M3.55 3.55l1.35 1.35M11.1 11.1l1.35 1.35M12.45 3.55l-1.35 1.35M4.9 11.1l-1.35 1.35',
-          stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round',
-        }),
+        h('circle', { cx: 8, cy: 8, r: 4.1, stroke: 'currentColor', strokeWidth: 1.5 }),
+        Array.from({ length: 8 }, (_, index) => h('rect', {
+          key: index,
+          x: 7.2, y: 0.6, width: 1.6, height: 2.6, rx: 0.4,
+          fill: 'currentColor',
+          transform: `rotate(${index * 45} 8 8)`,
+        })),
       );
     }
 
